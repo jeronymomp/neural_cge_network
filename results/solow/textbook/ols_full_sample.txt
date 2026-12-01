@@ -1,0 +1,26 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                   ln_y   R-squared:                       0.279
+Model:                            OLS   Adj. R-squared:                  0.270
+Method:                 Least Squares   F-statistic:                     37.72
+Date:                Mon, 30 Nov 2026   Prob (F-statistic):           4.64e-14
+Time:                        08:34:14   Log-Likelihood:                -227.50
+No. Observations:                 157   AIC:                             461.0
+Df Residuals:                     154   BIC:                             470.2
+Df Model:                           2                                         
+Covariance Type:                  HC1                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          8.5094      1.786      4.766      0.000       5.010      12.009
+s              0.9589      0.128      7.511      0.000       0.709       1.209
+n             -0.7867      0.624     -1.261      0.207      -2.010       0.437
+==============================================================================
+Omnibus:                        1.711   Durbin-Watson:                   1.851
+Prob(Omnibus):                  0.425   Jarque-Bera (JB):                1.360
+Skew:                          -0.065   Prob(JB):                        0.507
+Kurtosis:                       3.437   Cond. No.                         50.5
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC1)

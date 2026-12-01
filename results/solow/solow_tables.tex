@@ -1,0 +1,85 @@
+\begin{table}[H]
+\centering
+\caption{Textbook Solow Model: Elasticities and Fit (mean over 20 splits, 95\% CI in parentheses)}
+\label{tab:solow_textbook_results}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Method} & \textbf{$\ln(I/Y)$} & \textbf{$\ln(n+g+\delta)$} & \textbf{Cosine} & \textbf{Same signs} & \textbf{R$^2$ (full)} & \textbf{MSE (test)} \\
+\midrule
+\multicolumn{7}{l}{\textit{Reference estimates}} \\
+MRW (1992), published & 1.42 & -1.97 & -- & -- & -- & -- \\
+OLS, full sample (N=157) & 0.96 & -0.79 & -- & -- & 0.28 & -- \\
+ & {\scriptsize [0.13]} & {\scriptsize [0.62]} & & & & \\
+\midrule
+\multicolumn{7}{l}{\textit{Estimated on each training split (elasticities, signed)}} \\
+OLS (log-log) & 0.96 & -0.74 & 1.00 & 1.00 & 0.27 & 1.10 \\
+ & {\scriptsize (0.91, 1.01)} & {\scriptsize (-0.92, -0.57)} & {\scriptsize (1.00, 1.00)} & & {\scriptsize (0.27, 0.28)} & {\scriptsize (0.89, 1.31)} \\
+Neural IOM & 0.86 & -1.61 & 0.88 & 1.00 & 0.23 & 1.17 \\
+ & {\scriptsize (0.78, 0.95)} & {\scriptsize (-2.04, -1.19)} & {\scriptsize (0.79, 0.97)} & & {\scriptsize (0.20, 0.26)} & {\scriptsize (0.94, 1.40)} \\
+FNN average elasticity & 0.75 & -1.23 & 0.91 & 1.00 & 0.53 & 0.90 \\
+ & {\scriptsize (0.68, 0.81)} & {\scriptsize (-1.46, -0.99)} & {\scriptsize (0.87, 0.95)} & & {\scriptsize (0.50, 0.56)} & {\scriptsize (0.76, 1.03)} \\
+Neural IOM, trained to convergence & 0.96 & -0.74 & 1.00 & -- & -- & -- \\
+ & {\scriptsize (0.91, 1.01)} & {\scriptsize (-0.92, -0.57)} & {\scriptsize (1.00, 1.00)} & & & \\
+\midrule
+\multicolumn{7}{l}{\textit{Post-hoc attributions of the FNN (mean $|$attribution$|$, unsigned; cosine computed against $|\hat\beta_{OLS}|$)}} \\
+SHAP & 0.48 & 0.45 & 0.96 & -- & -- & -- \\
+ & {\scriptsize (0.44, 0.52)} & {\scriptsize (0.41, 0.50)} & {\scriptsize (0.94, 0.99)} & & & \\
+IG & 0.94 & 5.91 & 0.73 & -- & -- & -- \\
+ & {\scriptsize (0.54, 1.34)} & {\scriptsize (3.89, 7.93)} & {\scriptsize (0.63, 0.84)} & & & \\
+DL & 1.23 & 7.99 & 0.72 & -- & -- & -- \\
+ & {\scriptsize (0.74, 1.72)} & {\scriptsize (5.43, 10.55)} & {\scriptsize (0.65, 0.80)} & & & \\
+GS & 0.50 & 0.47 & 0.96 & -- & -- & -- \\
+ & {\scriptsize (0.46, 0.55)} & {\scriptsize (0.42, 0.52)} & {\scriptsize (0.94, 0.99)} & & & \\
+FA & 0.76 & 6.35 & 0.72 & -- & -- & -- \\
+ & {\scriptsize (0.66, 0.86)} & {\scriptsize (4.34, 8.37)} & {\scriptsize (0.63, 0.82)} & & & \\
+NT & 0.94 & 4.98 & 0.76 & -- & -- & -- \\
+ & {\scriptsize (0.62, 1.26)} & {\scriptsize (3.29, 6.68)} & {\scriptsize (0.66, 0.86)} & & & \\
+\bottomrule
+\end{tabular}
+}
+\par\smallskip\noindent{\scriptsize Notes: dependent variable is the 1971--2019 mean of $\ln(Y/L)$. HC1 standard errors in brackets. ``Cosine'' is the cosine similarity with the OLS elasticities estimated on the same training split; ``Same signs'' is the share of splits in which all signs coincide with that OLS. ``Trained to convergence'': one hidden layer, no early stopping, 10{,}000 epochs on the same training split. R$^2$ is computed on the full sample and MSE on the 15\% test split, both for $\ln(Y/L)$.}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Augmented Solow Model: Elasticities and Fit (mean over 20 splits, 95\% CI in parentheses)}
+\label{tab:solow_augmented_results}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Method} & \textbf{$\ln(I/Y)$} & \textbf{$\ln(n+g+\delta)$} & \textbf{$\ln(\text{School})$} & \textbf{Cosine} & \textbf{Same signs} & \textbf{R$^2$ (full)} & \textbf{MSE (test)} \\
+\midrule
+\multicolumn{8}{l}{\textit{Reference estimates}} \\
+MRW (1992), published & 0.69 & -1.73 & 0.66 & -- & -- & -- & -- \\
+OLS, full sample (N=129) & 0.39 & 1.26 & 3.27 & -- & -- & 0.69 & -- \\
+ & {\scriptsize [0.12]} & {\scriptsize [0.55]} & {\scriptsize [0.27]} & & & & \\
+\midrule
+\multicolumn{8}{l}{\textit{Estimated on each training split (elasticities, signed)}} \\
+OLS (log-log) & 0.38 & 1.26 & 3.28 & 1.00 & 1.00 & 0.69 & 0.60 \\
+ & {\scriptsize (0.35, 0.41)} & {\scriptsize (1.05, 1.46)} & {\scriptsize (3.18, 3.37)} & {\scriptsize (1.00, 1.00)} & & {\scriptsize (0.68, 0.69)} & {\scriptsize (0.47, 0.72)} \\
+Neural IOM & 0.40 & 0.23 & 2.84 & 0.86 & 0.65 & 0.64 & 0.62 \\
+ & {\scriptsize (0.35, 0.45)} & {\scriptsize (-0.32, 0.77)} & {\scriptsize (2.57, 3.10)} & {\scriptsize (0.74, 0.99)} & & {\scriptsize (0.60, 0.68)} & {\scriptsize (0.48, 0.77)} \\
+FNN average elasticity & 0.40 & 0.66 & 2.24 & 0.96 & 0.90 & 0.75 & 0.56 \\
+ & {\scriptsize (0.35, 0.46)} & {\scriptsize (0.34, 0.99)} & {\scriptsize (2.06, 2.42)} & {\scriptsize (0.92, 0.99)} & & {\scriptsize (0.72, 0.78)} & {\scriptsize (0.45, 0.67)} \\
+Neural IOM, trained to convergence & 0.38 & 1.26 & 3.28 & 1.00 & -- & -- & -- \\
+ & {\scriptsize (0.35, 0.41)} & {\scriptsize (1.05, 1.46)} & {\scriptsize (3.18, 3.37)} & {\scriptsize (1.00, 1.00)} & & & \\
+\midrule
+\multicolumn{8}{l}{\textit{Post-hoc attributions of the FNN (mean $|$attribution$|$, unsigned; cosine computed against $|\hat\beta_{OLS}|$)}} \\
+SHAP & 0.23 & 0.21 & 0.63 & 0.95 & -- & -- & -- \\
+ & {\scriptsize (0.21, 0.26)} & {\scriptsize (0.17, 0.25)} & {\scriptsize (0.58, 0.67)} & {\scriptsize (0.93, 0.97)} & & & \\
+IG & 0.46 & 6.37 & 0.77 & 0.48 & -- & -- & -- \\
+ & {\scriptsize (0.29, 0.62)} & {\scriptsize (4.46, 8.28)} & {\scriptsize (0.55, 0.99)} & {\scriptsize (0.43, 0.54)} & & & \\
+DL & 0.47 & 6.12 & 0.76 & 0.48 & -- & -- & -- \\
+ & {\scriptsize (0.30, 0.64)} & {\scriptsize (4.25, 7.98)} & {\scriptsize (0.53, 0.98)} & {\scriptsize (0.43, 0.54)} & & & \\
+GS & 0.24 & 0.23 & 0.64 & 0.95 & -- & -- & -- \\
+ & {\scriptsize (0.22, 0.27)} & {\scriptsize (0.18, 0.28)} & {\scriptsize (0.59, 0.68)} & {\scriptsize (0.93, 0.97)} & & & \\
+FA & 0.80 & 6.23 & 1.66 & 0.64 & -- & -- & -- \\
+ & {\scriptsize (0.68, 0.93)} & {\scriptsize (4.30, 8.16)} & {\scriptsize (1.54, 1.78)} & {\scriptsize (0.57, 0.71)} & & & \\
+NT & 0.45 & 5.07 & 0.63 & 0.48 & -- & -- & -- \\
+ & {\scriptsize (0.29, 0.61)} & {\scriptsize (3.38, 6.76)} & {\scriptsize (0.42, 0.84)} & {\scriptsize (0.43, 0.53)} & & & \\
+\bottomrule
+\end{tabular}
+}
+\par\smallskip\noindent{\scriptsize Notes: dependent variable is the 1971--2019 mean of $\ln(Y/L)$. HC1 standard errors in brackets. ``Cosine'' is the cosine similarity with the OLS elasticities estimated on the same training split; ``Same signs'' is the share of splits in which all signs coincide with that OLS. ``Trained to convergence'': one hidden layer, no early stopping, 10{,}000 epochs on the same training split. R$^2$ is computed on the full sample and MSE on the 15\% test split, both for $\ln(Y/L)$.}
+\end{table}

@@ -1,0 +1,411 @@
+\begin{table}[H]
+\centering
+\caption{Mean Cosine Similarity with the True Elasticities (95\% CI), Static DGPs}
+\label{tab:cosine_static}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{2}{c}{\textbf{DGP 1}} & \multicolumn{2}{c}{\textbf{DGP 2}} & \multicolumn{2}{c}{\textbf{DGP 3}} & \multicolumn{2}{c}{\textbf{DGP 4}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+\textbf{Method} & \textbf{Clean} & \textbf{+Distract} & \textbf{Clean} & \textbf{+Distract} & \textbf{Clean} & \textbf{+Distract} & \textbf{Clean} & \textbf{+Distract} \\
+ & (Exp. 1) & (Exp. 2) & (Exp. 3) & (Exp. 4) & (Exp. 5) & (Exp. 6) & (Exp. 7) & (Exp. 8) \\
+\midrule
+Neural IOM & 0.997 & 0.996 & 1.000 & \textbf{1.000} & 0.960 & 0.926 & 0.998 & 0.999 \\
+ & {\scriptsize (0.996--0.998)} & {\scriptsize (0.992--1.001)} & {\scriptsize (1.000--1.000)} & {\scriptsize (1.000--1.000)} & {\scriptsize (0.947--0.972)} & {\scriptsize (0.903--0.949)} & {\scriptsize (0.997--0.999)} & {\scriptsize (0.998--1.000)} \\
+OLS (log-log) & 1.000 & 1.000 & \textbf{1.000} & 1.000 & 0.838 & 0.827 & 0.997 & 0.994 \\
+ & {\scriptsize (1.000--1.000)} & {\scriptsize (0.999--1.000)} & {\scriptsize (1.000--1.000)} & {\scriptsize (1.000--1.000)} & {\scriptsize (0.808--0.869)} & {\scriptsize (0.793--0.861)} & {\scriptsize (0.996--0.998)} & {\scriptsize (0.991--0.996)} \\
+OLS (levels) & \textbf{1.000} & \textbf{1.000} & 0.999 & 1.000 & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} \\
+ & {\scriptsize (1.000--1.000)} & {\scriptsize (1.000--1.000)} & {\scriptsize (0.999--0.999)} & {\scriptsize (0.999--1.000)} & {\scriptsize (1.000--1.000)} & {\scriptsize (1.000--1.000)} & {\scriptsize (1.000--1.000)} & {\scriptsize (1.000--1.000)} \\
+FNN elasticity & 0.998 & 0.998 & 0.991 & 0.997 & 0.974 & 0.981 & 0.996 & 0.997 \\
+ & {\scriptsize (0.996--1.001)} & {\scriptsize (0.996--1.001)} & {\scriptsize (0.985--0.997)} & {\scriptsize (0.994--1.000)} & {\scriptsize (0.956--0.992)} & {\scriptsize (0.972--0.989)} & {\scriptsize (0.992--0.999)} & {\scriptsize (0.995--0.999)} \\
+SHAP & 0.999 & 1.000 & 0.998 & 1.000 & 0.977 & 0.982 & 0.999 & 1.000 \\
+ & {\scriptsize (0.999--1.000)} & {\scriptsize (0.999--1.000)} & {\scriptsize (0.997--0.999)} & {\scriptsize (0.999--1.000)} & {\scriptsize (0.964--0.991)} & {\scriptsize (0.970--0.994)} & {\scriptsize (0.999--1.000)} & {\scriptsize (1.000--1.000)} \\
+IG & 1.000 & 0.999 & 0.999 & 0.999 & 0.983 & 0.985 & 1.000 & 1.000 \\
+ & {\scriptsize (1.000--1.000)} & {\scriptsize (0.999--0.999)} & {\scriptsize (0.998--1.000)} & {\scriptsize (0.999--1.000)} & {\scriptsize (0.976--0.990)} & {\scriptsize (0.976--0.993)} & {\scriptsize (0.999--1.000)} & {\scriptsize (0.999--1.000)} \\
+DL & 1.000 & 0.999 & 0.998 & 1.000 & 0.983 & 0.983 & 1.000 & 0.999 \\
+ & {\scriptsize (1.000--1.000)} & {\scriptsize (0.999--1.000)} & {\scriptsize (0.997--1.000)} & {\scriptsize (0.999--1.000)} & {\scriptsize (0.975--0.990)} & {\scriptsize (0.973--0.993)} & {\scriptsize (0.999--1.000)} & {\scriptsize (0.999--1.000)} \\
+GS & 1.000 & 1.000 & 0.999 & 0.999 & 0.976 & 0.982 & 1.000 & 1.000 \\
+ & {\scriptsize (1.000--1.000)} & {\scriptsize (0.999--1.000)} & {\scriptsize (0.999--0.999)} & {\scriptsize (0.999--1.000)} & {\scriptsize (0.961--0.991)} & {\scriptsize (0.970--0.994)} & {\scriptsize (1.000--1.000)} & {\scriptsize (1.000--1.000)} \\
+FA & 1.000 & 0.999 & 0.993 & 0.996 & 0.984 & 0.986 & 0.999 & 0.999 \\
+ & {\scriptsize (1.000--1.000)} & {\scriptsize (0.999--1.000)} & {\scriptsize (0.990--0.995)} & {\scriptsize (0.993--0.999)} & {\scriptsize (0.977--0.991)} & {\scriptsize (0.977--0.996)} & {\scriptsize (0.999--1.000)} & {\scriptsize (0.999--0.999)} \\
+NT & 0.999 & 0.999 & 0.993 & 0.992 & 0.969 & 0.981 & 1.000 & 1.000 \\
+ & {\scriptsize (0.999--1.000)} & {\scriptsize (0.998--0.999)} & {\scriptsize (0.990--0.996)} & {\scriptsize (0.985--1.000)} & {\scriptsize (0.953--0.985)} & {\scriptsize (0.971--0.990)} & {\scriptsize (0.999--1.000)} & {\scriptsize (0.999--1.000)} \\
+Random & 0.802 & 0.632 & 0.806 & 0.587 & 0.825 & 0.618 & 0.807 & 0.516 \\
+ & {\scriptsize (0.751--0.854)} & {\scriptsize (0.540--0.723)} & {\scriptsize (0.727--0.885)} & {\scriptsize (0.485--0.690)} & {\scriptsize (0.773--0.877)} & {\scriptsize (0.545--0.691)} & {\scriptsize (0.743--0.871)} & {\scriptsize (0.412--0.621)} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Mean Spearman Rank Correlation with the True Elasticities (95\% CI), Static DGPs}
+\label{tab:spearman_static}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{2}{c}{\textbf{DGP 1}} & \multicolumn{2}{c}{\textbf{DGP 2}} & \multicolumn{2}{c}{\textbf{DGP 3}} & \multicolumn{2}{c}{\textbf{DGP 4}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+\textbf{Method} & \textbf{Clean} & \textbf{+Distract} & \textbf{Clean} & \textbf{+Distract} & \textbf{Clean} & \textbf{+Distract} & \textbf{Clean} & \textbf{+Distract} \\
+ & (Exp. 1) & (Exp. 2) & (Exp. 3) & (Exp. 4) & (Exp. 5) & (Exp. 6) & (Exp. 7) & (Exp. 8) \\
+\midrule
+Neural IOM & 0.943 & 0.959 & \textbf{1.000} & \textbf{0.929} & 0.591 & 0.765 & \textbf{1.000} & \textbf{0.943} \\
+ & {\scriptsize (0.886--1.001)} & {\scriptsize (0.930--0.989)} & {\scriptsize (1.000--1.000)} & {\scriptsize (0.887--0.972)} & {\scriptsize (0.487--0.694)} & {\scriptsize (0.684--0.845)} & {\scriptsize (1.000--1.000)} & {\scriptsize (0.909--0.978)} \\
+OLS (log-log) & 0.943 & 0.948 & 1.000 & 0.929 & -0.091 & 0.560 & 0.983 & 0.943 \\
+ & {\scriptsize (0.893--0.994)} & {\scriptsize (0.915--0.981)} & {\scriptsize (1.000--1.000)} & {\scriptsize (0.887--0.972)} & {\scriptsize (-0.319--0.137)} & {\scriptsize (0.463--0.657)} & {\scriptsize (0.959--1.007)} & {\scriptsize (0.909--0.978)} \\
+OLS (levels) & \textbf{0.973} & \textbf{0.965} & 0.996 & 0.929 & \textbf{0.985} & \textbf{0.972} & 1.000 & 0.943 \\
+ & {\scriptsize (0.937--1.010)} & {\scriptsize (0.937--0.993)} & {\scriptsize (0.988--1.004)} & {\scriptsize (0.887--0.972)} & {\scriptsize (0.954--1.016)} & {\scriptsize (0.951--0.992)} & {\scriptsize (1.000--1.000)} & {\scriptsize (0.909--0.978)} \\
+FNN elasticity & 0.967 & 0.953 & 0.876 & 0.915 & 0.788 & 0.935 & 0.967 & 0.920 \\
+ & {\scriptsize (0.928--1.005)} & {\scriptsize (0.920--0.986)} & {\scriptsize (0.788--0.964)} & {\scriptsize (0.871--0.958)} & {\scriptsize (0.670--0.905)} & {\scriptsize (0.897--0.973)} & {\scriptsize (0.932--1.001)} & {\scriptsize (0.874--0.966)} \\
+SHAP & 0.877 & 0.959 & 0.944 & 0.922 & 0.682 & 0.964 & 0.971 & 0.927 \\
+ & {\scriptsize (0.735--1.018)} & {\scriptsize (0.928--0.990)} & {\scriptsize (0.886--1.002)} & {\scriptsize (0.877--0.966)} & {\scriptsize (0.523--0.841)} & {\scriptsize (0.939--0.988)} & {\scriptsize (0.927--1.015)} & {\scriptsize (0.881--0.972)} \\
+IG & 0.967 & 0.956 & 0.964 & 0.922 & 0.758 & 0.946 & 0.996 & 0.943 \\
+ & {\scriptsize (0.928--1.005)} & {\scriptsize (0.927--0.986)} & {\scriptsize (0.920--1.008)} & {\scriptsize (0.878--0.965)} & {\scriptsize (0.617--0.899)} & {\scriptsize (0.914--0.977)} & {\scriptsize (0.987--1.004)} & {\scriptsize (0.909--0.978)} \\
+DL & 0.960 & 0.956 & 0.952 & 0.925 & 0.773 & 0.968 & 0.992 & 0.943 \\
+ & {\scriptsize (0.920--1.000)} & {\scriptsize (0.927--0.986)} & {\scriptsize (0.903--1.001)} & {\scriptsize (0.882--0.969)} & {\scriptsize (0.632--0.914)} & {\scriptsize (0.944--0.991)} & {\scriptsize (0.980--1.004)} & {\scriptsize (0.909--0.978)} \\
+GS & 0.950 & 0.953 & 0.952 & 0.929 & 0.727 & 0.948 & 1.000 & 0.943 \\
+ & {\scriptsize (0.893--1.007)} & {\scriptsize (0.921--0.985)} & {\scriptsize (0.895--1.009)} & {\scriptsize (0.887--0.972)} & {\scriptsize (0.567--0.888)} & {\scriptsize (0.896--0.999)} & {\scriptsize (1.000--1.000)} & {\scriptsize (0.909--0.978)} \\
+FA & 0.960 & 0.956 & 0.952 & 0.907 & 0.803 & 0.964 & 0.988 & 0.927 \\
+ & {\scriptsize (0.920--1.000)} & {\scriptsize (0.927--0.986)} & {\scriptsize (0.895--1.009)} & {\scriptsize (0.854--0.961)} & {\scriptsize (0.686--0.920)} & {\scriptsize (0.939--0.988)} & {\scriptsize (0.969--1.006)} & {\scriptsize (0.881--0.972)} \\
+NT & 0.957 & 0.951 & 0.920 & 0.868 & 0.697 & 0.957 & 0.996 & 0.943 \\
+ & {\scriptsize (0.917--0.997)} & {\scriptsize (0.919--0.983)} & {\scriptsize (0.847--0.993)} & {\scriptsize (0.806--0.929)} & {\scriptsize (0.520--0.874)} & {\scriptsize (0.930--0.985)} & {\scriptsize (0.987--1.004)} & {\scriptsize (0.909--0.978)} \\
+Random & -0.100 & -0.031 & 0.164 & -0.005 & -0.015 & -0.085 & 0.150 & -0.102 \\
+ & {\scriptsize (-0.360--0.160)} & {\scriptsize (-0.301--0.239)} & {\scriptsize (-0.128--0.456)} & {\scriptsize (-0.279--0.269)} & {\scriptsize (-0.275--0.245)} & {\scriptsize (-0.302--0.133)} & {\scriptsize (-0.132--0.432)} & {\scriptsize (-0.372--0.168)} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Mean Pairwise Rank Agreement (95\% CI), Static DGPs}
+\label{tab:pairwise_static}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{2}{c}{\textbf{DGP 1}} & \multicolumn{2}{c}{\textbf{DGP 2}} & \multicolumn{2}{c}{\textbf{DGP 3}} & \multicolumn{2}{c}{\textbf{DGP 4}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+\textbf{Method} & \textbf{Clean} & \textbf{+Distract} & \textbf{Clean} & \textbf{+Distract} & \textbf{Clean} & \textbf{+Distract} & \textbf{Clean} & \textbf{+Distract} \\
+ & (Exp. 1) & (Exp. 2) & (Exp. 3) & (Exp. 4) & (Exp. 5) & (Exp. 6) & (Exp. 7) & (Exp. 8) \\
+\midrule
+Neural IOM & 0.961 & 0.995 & \textbf{1.000} & \textbf{1.000} & 0.737 & 0.840 & \textbf{1.000} & \textbf{1.000} \\
+ & {\scriptsize (0.922--1.000)} & {\scriptsize (0.986--1.005)} & {\scriptsize (1.000--1.000)} & {\scriptsize (1.000--1.000)} & {\scriptsize (0.680--0.795)} & {\scriptsize (0.798--0.882)} & {\scriptsize (1.000--1.000)} & {\scriptsize (1.000--1.000)} \\
+OLS (log-log) & 0.958 & 0.985 & 1.000 & 1.000 & 0.465 & 0.722 & 0.986 & 1.000 \\
+ & {\scriptsize (0.922--0.993)} & {\scriptsize (0.968--1.002)} & {\scriptsize (1.000--1.000)} & {\scriptsize (1.000--1.000)} & {\scriptsize (0.367--0.562)} & {\scriptsize (0.674--0.771)} & {\scriptsize (0.966--1.006)} & {\scriptsize (1.000--1.000)} \\
+OLS (levels) & \textbf{0.980} & \textbf{1.000} & 0.996 & 1.000 & \textbf{0.990} & \textbf{0.984} & 1.000 & 1.000 \\
+ & {\scriptsize (0.954--1.006)} & {\scriptsize (1.000--1.000)} & {\scriptsize (0.988--1.004)} & {\scriptsize (1.000--1.000)} & {\scriptsize (0.969--1.010)} & {\scriptsize (0.966--1.003)} & {\scriptsize (1.000--1.000)} & {\scriptsize (1.000--1.000)} \\
+FNN elasticity & 0.974 & 0.989 & 0.917 & 0.988 & 0.869 & 0.956 & 0.974 & 0.983 \\
+ & {\scriptsize (0.947--1.002)} & {\scriptsize (0.973--1.005)} & {\scriptsize (0.861--0.973)} & {\scriptsize (0.971--1.005)} & {\scriptsize (0.803--0.934)} & {\scriptsize (0.925--0.987)} & {\scriptsize (0.947--1.000)} & {\scriptsize (0.958--1.008)} \\
+SHAP & 0.924 & 0.994 & 0.959 & 0.993 & 0.818 & 0.978 & 0.978 & 0.989 \\
+ & {\scriptsize (0.850--0.999)} & {\scriptsize (0.983--1.006)} & {\scriptsize (0.918--0.999)} & {\scriptsize (0.978--1.008)} & {\scriptsize (0.739--0.897)} & {\scriptsize (0.956--1.000)} & {\scriptsize (0.947--1.008)} & {\scriptsize (0.966--1.012)} \\
+IG & 0.974 & 0.993 & 0.972 & 0.991 & 0.848 & 0.964 & 0.996 & 1.000 \\
+ & {\scriptsize (0.947--1.002)} & {\scriptsize (0.982--1.003)} & {\scriptsize (0.941--1.003)} & {\scriptsize (0.979--1.004)} & {\scriptsize (0.770--0.927)} & {\scriptsize (0.937--0.992)} & {\scriptsize (0.987--1.004)} & {\scriptsize (1.000--1.000)} \\
+DL & 0.969 & 0.993 & 0.964 & 0.995 & 0.859 & 0.982 & 0.992 & 1.000 \\
+ & {\scriptsize (0.940--0.998)} & {\scriptsize (0.982--1.003)} & {\scriptsize (0.930--0.998)} & {\scriptsize (0.984--1.005)} & {\scriptsize (0.780--0.937)} & {\scriptsize (0.962--1.003)} & {\scriptsize (0.980--1.004)} & {\scriptsize (1.000--1.000)} \\
+GS & 0.964 & 0.990 & 0.965 & 1.000 & 0.848 & 0.971 & 1.000 & 1.000 \\
+ & {\scriptsize (0.924--1.005)} & {\scriptsize (0.975--1.004)} & {\scriptsize (0.927--1.004)} & {\scriptsize (1.000--1.000)} & {\scriptsize (0.770--0.927)} & {\scriptsize (0.939--1.003)} & {\scriptsize (1.000--1.000)} & {\scriptsize (1.000--1.000)} \\
+FA & 0.969 & 0.993 & 0.965 & 0.983 & 0.879 & 0.978 & 0.989 & 0.989 \\
+ & {\scriptsize (0.940--0.998)} & {\scriptsize (0.982--1.003)} & {\scriptsize (0.927--1.004)} & {\scriptsize (0.957--1.009)} & {\scriptsize (0.814--0.944)} & {\scriptsize (0.956--1.000)} & {\scriptsize (0.972--1.005)} & {\scriptsize (0.966--1.012)} \\
+NT & 0.966 & 0.987 & 0.947 & 0.953 & 0.828 & 0.973 & 0.996 & 1.000 \\
+ & {\scriptsize (0.936--0.995)} & {\scriptsize (0.972--1.002)} & {\scriptsize (0.901--0.992)} & {\scriptsize (0.914--0.992)} & {\scriptsize (0.739--0.918)} & {\scriptsize (0.950--0.996)} & {\scriptsize (0.987--1.004)} & {\scriptsize (1.000--1.000)} \\
+Random & 0.453 & 0.492 & 0.576 & 0.495 & 0.505 & 0.460 & 0.565 & 0.451 \\
+ & {\scriptsize (0.333--0.574)} & {\scriptsize (0.359--0.625)} & {\scriptsize (0.440--0.712)} & {\scriptsize (0.355--0.635)} & {\scriptsize (0.386--0.624)} & {\scriptsize (0.365--0.555)} & {\scriptsize (0.431--0.699)} & {\scriptsize (0.313--0.589)} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Mean Absolute Error of the Estimated Elasticities (95\% CI), Static DGPs}
+\label{tab:elast_mae_static}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{2}{c}{\textbf{DGP 1}} & \multicolumn{2}{c}{\textbf{DGP 2}} & \multicolumn{2}{c}{\textbf{DGP 3}} & \multicolumn{2}{c}{\textbf{DGP 4}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+\textbf{Method} & \textbf{Clean} & \textbf{+Distract} & \textbf{Clean} & \textbf{+Distract} & \textbf{Clean} & \textbf{+Distract} & \textbf{Clean} & \textbf{+Distract} \\
+ & (Exp. 1) & (Exp. 2) & (Exp. 3) & (Exp. 4) & (Exp. 5) & (Exp. 6) & (Exp. 7) & (Exp. 8) \\
+\midrule
+Neural IOM & 0.093 & 0.057 & \textbf{0.000} & \textbf{0.000} & 0.131 & 0.117 & 0.029 & 0.018 \\
+ & {\scriptsize (0.086--0.100)} & {\scriptsize (0.030--0.084)} & {\scriptsize (0.000--0.000)} & {\scriptsize (0.000--0.000)} & {\scriptsize (0.109--0.154)} & {\scriptsize (0.094--0.140)} & {\scriptsize (0.027--0.031)} & {\scriptsize (0.013--0.023)} \\
+OLS (log-log) & 0.109 & 0.146 & 0.000 & 0.000 & 0.252 & 0.178 & 0.058 & 0.104 \\
+ & {\scriptsize (0.100--0.118)} & {\scriptsize (0.118--0.175)} & {\scriptsize (0.000--0.000)} & {\scriptsize (0.000--0.000)} & {\scriptsize (0.228--0.276)} & {\scriptsize (0.154--0.203)} & {\scriptsize (0.052--0.064)} & {\scriptsize (0.079--0.129)} \\
+OLS (levels) & \textbf{0.002} & \textbf{0.008} & 0.075 & 0.027 & \textbf{0.035} & \textbf{0.024} & \textbf{0.001} & \textbf{0.004} \\
+ & {\scriptsize (0.001--0.003)} & {\scriptsize (0.005--0.011)} & {\scriptsize (0.068--0.082)} & {\scriptsize (0.015--0.038)} & {\scriptsize (0.029--0.041)} & {\scriptsize (0.018--0.030)} & {\scriptsize (0.001--0.001)} & {\scriptsize (0.002--0.005)} \\
+FNN elasticity & 0.025 & 0.040 & 0.049 & 0.037 & 0.102 & 0.069 & 0.034 & 0.041 \\
+ & {\scriptsize (0.012--0.039)} & {\scriptsize (0.023--0.057)} & {\scriptsize (0.032--0.066)} & {\scriptsize (0.023--0.050)} & {\scriptsize (0.079--0.124)} & {\scriptsize (0.050--0.089)} & {\scriptsize (0.011--0.057)} & {\scriptsize (0.023--0.060)} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Paired Differences, Neural IOM minus Comparator (95\% CI), Static DGPs}
+\label{tab:paired_static}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llcccccccc}
+\toprule
+\textbf{Metric} & \textbf{Neural IOM minus} & \textbf{Exp. 1} & \textbf{Exp. 2} & \textbf{Exp. 3} & \textbf{Exp. 4} & \textbf{Exp. 5} & \textbf{Exp. 6} & \textbf{Exp. 7} & \textbf{Exp. 8} \\
+\midrule
+Cosine & OLS (log-log) & -0.003$^{*}$ & -0.003 & -0.000 & +0.000$^{*}$ & +0.121$^{*}$ & +0.098$^{*}$ & +0.001 & +0.005$^{*}$ \\
+ & & {\scriptsize (-0.004, -0.002)} & {\scriptsize (-0.008, +0.001)} & {\scriptsize (-0.000, +0.000)} & {\scriptsize (+0.000, +0.000)} & {\scriptsize (+0.099, +0.143)} & {\scriptsize (+0.075, +0.122)} & {\scriptsize (-0.000, +0.002)} & {\scriptsize (+0.003, +0.008)} \\
+Cosine & FNN elasticity & -0.002 & -0.002 & +0.009$^{*}$ & +0.003$^{*}$ & -0.014 & -0.055$^{*}$ & +0.002 & +0.002 \\
+ & & {\scriptsize (-0.005, +0.001)} & {\scriptsize (-0.007, +0.003)} & {\scriptsize (+0.003, +0.015)} & {\scriptsize (+0.000, +0.006)} & {\scriptsize (-0.038, +0.009)} & {\scriptsize (-0.082, -0.028)} & {\scriptsize (-0.001, +0.006)} & {\scriptsize (-0.000, +0.004)} \\
+Cosine & best post-hoc & -0.003$^{*}$ & -0.003 & +0.001$^{*}$ & +0.000$^{*}$ & -0.024$^{*}$ & -0.061$^{*}$ & -0.002$^{*}$ & -0.001$^{*}$ \\
+ & & {\scriptsize (-0.004, -0.002) [FA]} & {\scriptsize (-0.008, +0.001) [SHAP]} & {\scriptsize (+0.001, +0.001) [GS]} & {\scriptsize (+0.000, +0.001) [DL]} & {\scriptsize (-0.038, -0.011) [FA]} & {\scriptsize (-0.086, -0.036) [FA]} & {\scriptsize (-0.003, -0.001) [GS]} & {\scriptsize (-0.001, -0.000) [SHAP]} \\
+Spearman & OLS (log-log) & +0.000 & +0.011 & +0.000 & +0.000 & +0.682$^{*}$ & +0.205$^{*}$ & +0.017 & +0.000 \\
+ & & {\scriptsize (-0.040, +0.040)} & {\scriptsize (-0.005, +0.028)} & {\scriptsize (+0.000, +0.000)} & {\scriptsize (+0.000, +0.000)} & {\scriptsize (+0.475, +0.889)} & {\scriptsize (+0.092, +0.318)} & {\scriptsize (-0.007, +0.041)} & {\scriptsize (+0.000, +0.000)} \\
+Spearman & FNN elasticity & -0.023 & +0.006 & +0.124$^{*}$ & +0.014 & -0.197$^{*}$ & -0.170$^{*}$ & +0.033 & +0.023 \\
+ & & {\scriptsize (-0.078, +0.031)} & {\scriptsize (-0.014, +0.027)} & {\scriptsize (+0.036, +0.212)} & {\scriptsize (-0.006, +0.035)} & {\scriptsize (-0.368, -0.026)} & {\scriptsize (-0.246, -0.095)} & {\scriptsize (-0.001, +0.068)} & {\scriptsize (-0.013, +0.060)} \\
+Spearman & best post-hoc & -0.023 & +0.000 & +0.036 & +0.000 & -0.212$^{*}$ & -0.203$^{*}$ & +0.000 & +0.000 \\
+ & & {\scriptsize (-0.074, +0.027) [IG]} & {\scriptsize (-0.016, +0.017) [SHAP]} & {\scriptsize (-0.008, +0.080) [IG]} & {\scriptsize (+0.000, +0.000) [GS]} & {\scriptsize (-0.372, -0.052) [FA]} & {\scriptsize (-0.289, -0.117) [DL]} & {\scriptsize (+0.000, +0.000) [GS]} & {\scriptsize (+0.000, +0.000) [IG]} \\
+Elasticity MAE & OLS (log-log) & -0.016$^{*}$ & -0.090$^{*}$ & -0.000 & -0.000$^{*}$ & -0.121$^{*}$ & -0.061$^{*}$ & -0.029$^{*}$ & -0.086$^{*}$ \\
+ & & {\scriptsize (-0.023, -0.008)} & {\scriptsize (-0.120, -0.059)} & {\scriptsize (-0.000, +0.000)} & {\scriptsize (-0.000, -0.000)} & {\scriptsize (-0.134, -0.107)} & {\scriptsize (-0.072, -0.050)} & {\scriptsize (-0.034, -0.024)} & {\scriptsize (-0.112, -0.060)} \\
+Elasticity MAE & FNN elasticity & +0.068$^{*}$ & +0.017 & -0.049$^{*}$ & -0.037$^{*}$ & +0.030 & +0.048$^{*}$ & -0.005 & -0.023$^{*}$ \\
+ & & {\scriptsize (+0.052, +0.084)} & {\scriptsize (-0.006, +0.039)} & {\scriptsize (-0.066, -0.032)} & {\scriptsize (-0.050, -0.023)} & {\scriptsize (-0.005, +0.064)} & {\scriptsize (+0.019, +0.077)} & {\scriptsize (-0.028, +0.017)} & {\scriptsize (-0.042, -0.005)} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Out-of-Sample Prediction Errors (95\% CI), Static DGPs}
+\label{tab:prediction_static}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{2}{c}{\textbf{DGP 1}} & \multicolumn{2}{c}{\textbf{DGP 2}} & \multicolumn{2}{c}{\textbf{DGP 3}} & \multicolumn{2}{c}{\textbf{DGP 4}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+\textbf{Metric \& Model} & \textbf{Clean} & \textbf{+Distract} & \textbf{Clean} & \textbf{+Distract} & \textbf{Clean} & \textbf{+Distract} & \textbf{Clean} & \textbf{+Distract} \\
+\midrule
+\textbf{MSE} &  &  &  &  &  &  &  &  \\
+\quad Neural IOM & 0.0248 & 0.0149 & 0.0000 & 0.0000 & 0.0197 & 0.0188 & 0.0629 & 0.0196 \\
+ & {\scriptsize (0.0209--0.0288)} & {\scriptsize (0.0121--0.0177)} & {\scriptsize (0.0000--0.0000)} & {\scriptsize (0.0000--0.0000)} & {\scriptsize (0.0172--0.0222)} & {\scriptsize (0.0156--0.0219)} & {\scriptsize (0.0501--0.0757)} & {\scriptsize (0.0133--0.0260)} \\
+\quad FNN & 0.0101 & 0.0102 & 0.0005 & 0.0002 & 0.0102 & 0.0103 & 0.0145 & 0.0108 \\
+ & {\scriptsize (0.0099--0.0103)} & {\scriptsize (0.0101--0.0103)} & {\scriptsize (0.0003--0.0006)} & {\scriptsize (0.0001--0.0003)} & {\scriptsize (0.0101--0.0104)} & {\scriptsize (0.0101--0.0106)} & {\scriptsize (0.0099--0.0191)} & {\scriptsize (0.0103--0.0114)} \\
+\quad OLS (log-log) & 0.0264 & 0.0168 & 0.0000 & 0.0000 & 0.0307 & 0.0283 & 0.1040 & 0.0318 \\
+ & {\scriptsize (0.0224--0.0303)} & {\scriptsize (0.0141--0.0195)} & {\scriptsize (0.0000--0.0000)} & {\scriptsize (0.0000--0.0000)} & {\scriptsize (0.0266--0.0348)} & {\scriptsize (0.0237--0.0329)} & {\scriptsize (0.0840--0.1241)} & {\scriptsize (0.0217--0.0420)} \\
+\quad OLS (levels) & 0.0099 & 0.0101 & 0.0042 & 0.0021 & 0.0124 & 0.0120 & 0.0099 & 0.0101 \\
+ & {\scriptsize (0.0098--0.0100)} & {\scriptsize (0.0100--0.0102)} & {\scriptsize (0.0036--0.0047)} & {\scriptsize (0.0012--0.0031)} & {\scriptsize (0.0117--0.0131)} & {\scriptsize (0.0112--0.0127)} & {\scriptsize (0.0098--0.0100)} & {\scriptsize (0.0100--0.0102)} \\
+\textbf{MAE} &  &  &  &  &  &  &  &  \\
+\quad Neural IOM & 0.1194 & 0.0936 & 0.0000 & 0.0000 & 0.1080 & 0.1054 & 0.1760 & 0.1002 \\
+ & {\scriptsize (0.1102--0.1287)} & {\scriptsize (0.0864--0.1008)} & {\scriptsize (0.0000--0.0000)} & {\scriptsize (0.0000--0.0000)} & {\scriptsize (0.1017--0.1144)} & {\scriptsize (0.0978--0.1130)} & {\scriptsize (0.1573--0.1946)} & {\scriptsize (0.0880--0.1125)} \\
+\quad FNN & 0.0803 & 0.0806 & 0.0127 & 0.0073 & 0.0807 & 0.0811 & 0.0884 & 0.0826 \\
+ & {\scriptsize (0.0796--0.0809)} & {\scriptsize (0.0801--0.0810)} & {\scriptsize (0.0102--0.0152)} & {\scriptsize (0.0048--0.0097)} & {\scriptsize (0.0801--0.0813)} & {\scriptsize (0.0802--0.0820)} & {\scriptsize (0.0822--0.0946)} & {\scriptsize (0.0809--0.0843)} \\
+\quad OLS (log-log) & 0.1243 & 0.1003 & 0.0000 & 0.0000 & 0.1340 & 0.1289 & 0.2262 & 0.1261 \\
+ & {\scriptsize (0.1151--0.1336)} & {\scriptsize (0.0935--0.1071)} & {\scriptsize (0.0000--0.0000)} & {\scriptsize (0.0000--0.0000)} & {\scriptsize (0.1252--0.1429)} & {\scriptsize (0.1189--0.1389)} & {\scriptsize (0.2034--0.2490)} & {\scriptsize (0.1095--0.1426)} \\
+\quad OLS (levels) & 0.0795 & 0.0802 & 0.0467 & 0.0229 & 0.0888 & 0.0871 & 0.0794 & 0.0801 \\
+ & {\scriptsize (0.0790--0.0799)} & {\scriptsize (0.0798--0.0806)} & {\scriptsize (0.0427--0.0508)} & {\scriptsize (0.0130--0.0327)} & {\scriptsize (0.0864--0.0913)} & {\scriptsize (0.0845--0.0898)} & {\scriptsize (0.0789--0.0799)} & {\scriptsize (0.0797--0.0806)} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Mean Cosine Similarity with the True Elasticities (95\% CI), Dynamic DGPs}
+\label{tab:cosine_dynamic}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{\textbf{DGP 5}} & \multicolumn{2}{c}{\textbf{DGP 6}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+\textbf{Method} & \textbf{Clean} & \textbf{+Distract} & \textbf{Clean} & \textbf{+Distract} \\
+ & (Exp. 9) & (Exp. 10) & (Exp. 11) & (Exp. 12) \\
+\midrule
+Neural IOM & 0.999 & 0.999 & 0.999 & 0.999 \\
+ & {\scriptsize (0.999--0.999)} & {\scriptsize (0.999--1.000)} & {\scriptsize (0.999--1.000)} & {\scriptsize (0.999--1.000)} \\
+OLS (log-log) & 0.999 & 1.000 & 1.000 & 1.000 \\
+ & {\scriptsize (0.999--1.000)} & {\scriptsize (1.000--1.000)} & {\scriptsize (0.999--1.000)} & {\scriptsize (1.000--1.000)} \\
+OLS (levels) & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} \\
+ & {\scriptsize (1.000--1.000)} & {\scriptsize (1.000--1.000)} & {\scriptsize (1.000--1.000)} & {\scriptsize (1.000--1.000)} \\
+FNN elasticity & 1.000 & 1.000 & 0.999 & 0.999 \\
+ & {\scriptsize (0.999--1.000)} & {\scriptsize (0.999--1.000)} & {\scriptsize (0.998--1.000)} & {\scriptsize (0.997--1.001)} \\
+SHAP & 0.995 & 1.000 & 0.997 & 0.999 \\
+ & {\scriptsize (0.992--0.998)} & {\scriptsize (1.000--1.000)} & {\scriptsize (0.995--0.999)} & {\scriptsize (0.999--1.000)} \\
+IG & 0.999 & 0.999 & 1.000 & 1.000 \\
+ & {\scriptsize (0.999--1.000)} & {\scriptsize (0.999--1.000)} & {\scriptsize (0.999--1.000)} & {\scriptsize (1.000--1.000)} \\
+DL & 0.999 & 1.000 & 1.000 & 1.000 \\
+ & {\scriptsize (0.999--1.000)} & {\scriptsize (0.999--1.000)} & {\scriptsize (1.000--1.000)} & {\scriptsize (1.000--1.000)} \\
+GS & 0.999 & 1.000 & 1.000 & 1.000 \\
+ & {\scriptsize (0.999--1.000)} & {\scriptsize (1.000--1.000)} & {\scriptsize (0.999--1.000)} & {\scriptsize (1.000--1.000)} \\
+FA & 1.000 & 1.000 & 1.000 & 1.000 \\
+ & {\scriptsize (1.000--1.000)} & {\scriptsize (1.000--1.000)} & {\scriptsize (0.999--1.000)} & {\scriptsize (1.000--1.000)} \\
+NT & 0.999 & 1.000 & 1.000 & 1.000 \\
+ & {\scriptsize (0.999--1.000)} & {\scriptsize (0.999--1.000)} & {\scriptsize (0.999--1.000)} & {\scriptsize (1.000--1.000)} \\
+Random & 0.887 & 0.517 & 0.867 & 0.637 \\
+ & {\scriptsize (0.847--0.928)} & {\scriptsize (0.373--0.661)} & {\scriptsize (0.818--0.917)} & {\scriptsize (0.546--0.728)} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Mean Spearman Rank Correlation with the True Elasticities (95\% CI), Dynamic DGPs}
+\label{tab:spearman_dynamic}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{\textbf{DGP 5}} & \multicolumn{2}{c}{\textbf{DGP 6}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+\textbf{Method} & \textbf{Clean} & \textbf{+Distract} & \textbf{Clean} & \textbf{+Distract} \\
+ & (Exp. 9) & (Exp. 10) & (Exp. 11) & (Exp. 12) \\
+\midrule
+Neural IOM & 0.948 & \textbf{0.956} & \textbf{1.000} & \textbf{0.939} \\
+ & {\scriptsize (0.879--1.016)} & {\scriptsize (0.915--0.997)} & {\scriptsize (1.000--1.000)} & {\scriptsize (0.914--0.964)} \\
+OLS (log-log) & 0.890 & 0.956 & 0.871 & 0.933 \\
+ & {\scriptsize (0.736--1.045)} & {\scriptsize (0.915--0.997)} & {\scriptsize (0.673--1.069)} & {\scriptsize (0.907--0.959)} \\
+OLS (levels) & \textbf{1.000} & 0.956 & 1.000 & 0.939 \\
+ & {\scriptsize (1.000--1.000)} & {\scriptsize (0.915--0.997)} & {\scriptsize (1.000--1.000)} & {\scriptsize (0.914--0.964)} \\
+FNN elasticity & 0.986 & 0.956 & 0.995 & 0.933 \\
+ & {\scriptsize (0.964--1.007)} & {\scriptsize (0.915--0.997)} & {\scriptsize (0.985--1.005)} & {\scriptsize (0.907--0.959)} \\
+SHAP & 0.938 & 0.956 & 0.914 & 0.924 \\
+ & {\scriptsize (0.883--0.993)} & {\scriptsize (0.915--0.997)} & {\scriptsize (0.842--0.987)} & {\scriptsize (0.888--0.960)} \\
+IG & 0.948 & 0.951 & 0.986 & 0.924 \\
+ & {\scriptsize (0.879--1.016)} & {\scriptsize (0.909--0.992)} & {\scriptsize (0.964--1.007)} & {\scriptsize (0.888--0.960)} \\
+DL & 0.971 & 0.956 & 0.995 & 0.924 \\
+ & {\scriptsize (0.921--1.022)} & {\scriptsize (0.915--0.997)} & {\scriptsize (0.985--1.005)} & {\scriptsize (0.888--0.960)} \\
+GS & 0.948 & 0.956 & 0.995 & 0.924 \\
+ & {\scriptsize (0.893--1.003)} & {\scriptsize (0.915--0.997)} & {\scriptsize (0.985--1.005)} & {\scriptsize (0.888--0.960)} \\
+FA & 0.967 & 0.956 & 0.986 & 0.939 \\
+ & {\scriptsize (0.914--1.019)} & {\scriptsize (0.915--0.997)} & {\scriptsize (0.964--1.007)} & {\scriptsize (0.914--0.964)} \\
+NT & 0.948 & 0.951 & 0.986 & 0.939 \\
+ & {\scriptsize (0.879--1.016)} & {\scriptsize (0.909--0.992)} & {\scriptsize (0.964--1.007)} & {\scriptsize (0.914--0.964)} \\
+Random & 0.205 & -0.235 & -0.129 & 0.103 \\
+ & {\scriptsize (-0.061--0.470)} & {\scriptsize (-0.585--0.115)} & {\scriptsize (-0.491--0.234)} & {\scriptsize (-0.136--0.343)} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Mean Pairwise Rank Agreement (95\% CI), Dynamic DGPs}
+\label{tab:pairwise_dynamic}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{\textbf{DGP 5}} & \multicolumn{2}{c}{\textbf{DGP 6}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+\textbf{Method} & \textbf{Clean} & \textbf{+Distract} & \textbf{Clean} & \textbf{+Distract} \\
+ & (Exp. 9) & (Exp. 10) & (Exp. 11) & (Exp. 12) \\
+\midrule
+Neural IOM & 0.963 & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} \\
+ & {\scriptsize (0.917--1.009)} & {\scriptsize (1.000--1.000)} & {\scriptsize (1.000--1.000)} & {\scriptsize (1.000--1.000)} \\
+OLS (log-log) & 0.940 & 1.000 & 0.924 & 0.995 \\
+ & {\scriptsize (0.867--1.013)} & {\scriptsize (1.000--1.000)} & {\scriptsize (0.823--1.024)} & {\scriptsize (0.985--1.005)} \\
+OLS (levels) & \textbf{1.000} & 1.000 & 1.000 & 1.000 \\
+ & {\scriptsize (1.000--1.000)} & {\scriptsize (1.000--1.000)} & {\scriptsize (1.000--1.000)} & {\scriptsize (1.000--1.000)} \\
+FNN elasticity & 0.987 & 1.000 & 0.995 & 0.995 \\
+ & {\scriptsize (0.968--1.006)} & {\scriptsize (1.000--1.000)} & {\scriptsize (0.985--1.005)} & {\scriptsize (0.985--1.005)} \\
+SHAP & 0.949 & 1.000 & 0.935 & 0.990 \\
+ & {\scriptsize (0.909--0.989)} & {\scriptsize (1.000--1.000)} & {\scriptsize (0.885--0.984)} & {\scriptsize (0.970--1.010)} \\
+IG & 0.963 & 0.995 & 0.987 & 0.990 \\
+ & {\scriptsize (0.917--1.009)} & {\scriptsize (0.984--1.006)} & {\scriptsize (0.968--1.006)} & {\scriptsize (0.970--1.010)} \\
+DL & 0.979 & 1.000 & 0.995 & 0.990 \\
+ & {\scriptsize (0.945--1.013)} & {\scriptsize (1.000--1.000)} & {\scriptsize (0.985--1.005)} & {\scriptsize (0.970--1.010)} \\
+GS & 0.959 & 1.000 & 0.995 & 0.990 \\
+ & {\scriptsize (0.919--0.998)} & {\scriptsize (1.000--1.000)} & {\scriptsize (0.985--1.005)} & {\scriptsize (0.970--1.010)} \\
+FA & 0.976 & 1.000 & 0.987 & 1.000 \\
+ & {\scriptsize (0.940--1.012)} & {\scriptsize (1.000--1.000)} & {\scriptsize (0.968--1.006)} & {\scriptsize (1.000--1.000)} \\
+NT & 0.963 & 0.995 & 0.987 & 1.000 \\
+ & {\scriptsize (0.917--1.009)} & {\scriptsize (0.984--1.006)} & {\scriptsize (0.968--1.006)} & {\scriptsize (1.000--1.000)} \\
+Random & 0.586 & 0.376 & 0.437 & 0.549 \\
+ & {\scriptsize (0.459--0.713)} & {\scriptsize (0.200--0.552)} & {\scriptsize (0.264--0.609)} & {\scriptsize (0.427--0.672)} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Mean Absolute Error of the Estimated Elasticities (95\% CI), Dynamic DGPs}
+\label{tab:elast_mae_dynamic}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{\textbf{DGP 5}} & \multicolumn{2}{c}{\textbf{DGP 6}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+\textbf{Method} & \textbf{Clean} & \textbf{+Distract} & \textbf{Clean} & \textbf{+Distract} \\
+ & (Exp. 9) & (Exp. 10) & (Exp. 11) & (Exp. 12) \\
+\midrule
+Neural IOM & 0.044 & 0.016 & 0.044 & 0.017 \\
+ & {\scriptsize (0.041--0.047)} & {\scriptsize (0.009--0.024)} & {\scriptsize (0.041--0.048)} & {\scriptsize (0.012--0.021)} \\
+OLS (log-log) & 0.069 & 0.033 & 0.076 & 0.033 \\
+ & {\scriptsize (0.061--0.077)} & {\scriptsize (0.021--0.044)} & {\scriptsize (0.067--0.085)} & {\scriptsize (0.024--0.042)} \\
+OLS (levels) & \textbf{0.001} & \textbf{0.001} & \textbf{0.001} & \textbf{0.001} \\
+ & {\scriptsize (0.000--0.001)} & {\scriptsize (0.001--0.001)} & {\scriptsize (0.000--0.001)} & {\scriptsize (0.001--0.002)} \\
+FNN elasticity & 0.008 & 0.014 & 0.024 & 0.023 \\
+ & {\scriptsize (0.003--0.013)} & {\scriptsize (0.004--0.024)} & {\scriptsize (0.009--0.039)} & {\scriptsize (0.013--0.034)} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Paired Differences, Neural IOM minus Comparator (95\% CI), Dynamic DGPs}
+\label{tab:paired_dynamic}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Metric} & \textbf{Neural IOM minus} & \textbf{Exp. 9} & \textbf{Exp. 10} & \textbf{Exp. 11} & \textbf{Exp. 12} \\
+\midrule
+Cosine & OLS (log-log) & -0.000 & -0.000$^{*}$ & -0.000$^{*}$ & -0.000$^{*}$ \\
+ & & {\scriptsize (-0.001, +0.000)} & {\scriptsize (-0.001, -0.000)} & {\scriptsize (-0.001, -0.000)} & {\scriptsize (-0.001, -0.000)} \\
+Cosine & FNN elasticity & -0.000$^{*}$ & -0.000 & -0.000 & +0.000 \\
+ & & {\scriptsize (-0.001, -0.000)} & {\scriptsize (-0.001, +0.000)} & {\scriptsize (-0.001, +0.001)} & {\scriptsize (-0.001, +0.002)} \\
+Cosine & best post-hoc & -0.001$^{*}$ & -0.000$^{*}$ & -0.000$^{*}$ & -0.000$^{*}$ \\
+ & & {\scriptsize (-0.001, -0.000) [FA]} & {\scriptsize (-0.001, -0.000) [GS]} & {\scriptsize (-0.001, -0.000) [DL]} & {\scriptsize (-0.001, -0.000) [FA]} \\
+Spearman & OLS (log-log) & +0.057 & +0.000 & +0.129 & +0.006 \\
+ & & {\scriptsize (-0.043, +0.157)} & {\scriptsize (+0.000, +0.000)} & {\scriptsize (-0.069, +0.327)} & {\scriptsize (-0.006, +0.018)} \\
+Spearman & FNN elasticity & -0.038 & +0.000 & +0.005 & +0.006 \\
+ & & {\scriptsize (-0.112, +0.036)} & {\scriptsize (+0.000, +0.000)} & {\scriptsize (-0.005, +0.015)} & {\scriptsize (-0.006, +0.018)} \\
+Spearman & best post-hoc & -0.024 & +0.000 & +0.005 & +0.000 \\
+ & & {\scriptsize (-0.076, +0.028) [DL]} & {\scriptsize (+0.000, +0.000) [SHAP]} & {\scriptsize (-0.005, +0.015) [DL]} & {\scriptsize (+0.000, +0.000) [FA]} \\
+Elasticity MAE & OLS (log-log) & -0.025$^{*}$ & -0.016$^{*}$ & -0.032$^{*}$ & -0.017$^{*}$ \\
+ & & {\scriptsize (-0.031, -0.019)} & {\scriptsize (-0.022, -0.011)} & {\scriptsize (-0.040, -0.024)} & {\scriptsize (-0.021, -0.012)} \\
+Elasticity MAE & FNN elasticity & +0.036$^{*}$ & +0.003 & +0.020$^{*}$ & -0.007 \\
+ & & {\scriptsize (+0.030, +0.042)} & {\scriptsize (-0.011, +0.016)} & {\scriptsize (+0.005, +0.035)} & {\scriptsize (-0.019, +0.005)} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Out-of-Sample Prediction Errors (95\% CI), Dynamic DGPs}
+\label{tab:prediction_dynamic}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{\textbf{DGP 5}} & \multicolumn{2}{c}{\textbf{DGP 6}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+\textbf{Metric \& Model} & \textbf{Clean} & \textbf{+Distract} & \textbf{Clean} & \textbf{+Distract} \\
+\midrule
+\textbf{MSE} &  &  &  &  \\
+\quad Neural IOM & 0.1045 & 0.0370 & 0.1043 & 0.0334 \\
+ & {\scriptsize (0.0770--0.1319)} & {\scriptsize (0.0159--0.0581)} & {\scriptsize (0.0682--0.1403)} & {\scriptsize (0.0214--0.0454)} \\
+\quad FNN & 0.0113 & 0.0107 & 0.0139 & 0.0120 \\
+ & {\scriptsize (0.0103--0.0124)} & {\scriptsize (0.0103--0.0111)} & {\scriptsize (0.0108--0.0169)} & {\scriptsize (0.0104--0.0135)} \\
+\quad OLS (log-log) & 0.1205 & 0.0448 & 0.1197 & 0.0420 \\
+ & {\scriptsize (0.0895--0.1515)} & {\scriptsize (0.0205--0.0691)} & {\scriptsize (0.0812--0.1581)} & {\scriptsize (0.0269--0.0572)} \\
+\quad OLS (levels) & 0.0099 & 0.0101 & 0.0100 & 0.0100 \\
+ & {\scriptsize (0.0098--0.0101)} & {\scriptsize (0.0100--0.0103)} & {\scriptsize (0.0099--0.0101)} & {\scriptsize (0.0099--0.0101)} \\
+\textbf{MAE} &  &  &  &  \\
+\quad Neural IOM & 0.2106 & 0.1214 & 0.2038 & 0.1185 \\
+ & {\scriptsize (0.1797--0.2415)} & {\scriptsize (0.0948--0.1481)} & {\scriptsize (0.1676--0.2400)} & {\scriptsize (0.1013--0.1356)} \\
+\quad FNN & 0.0839 & 0.0820 & 0.0877 & 0.0847 \\
+ & {\scriptsize (0.0811--0.0866)} & {\scriptsize (0.0808--0.0831)} & {\scriptsize (0.0824--0.0930)} & {\scriptsize (0.0818--0.0876)} \\
+\quad OLS (log-log) & 0.2434 & 0.1397 & 0.2374 & 0.1385 \\
+ & {\scriptsize (0.2075--0.2792)} & {\scriptsize (0.1054--0.1741)} & {\scriptsize (0.1977--0.2772)} & {\scriptsize (0.1143--0.1627)} \\
+\quad OLS (levels) & 0.0798 & 0.0803 & 0.0797 & 0.0798 \\
+ & {\scriptsize (0.0791--0.0805)} & {\scriptsize (0.0798--0.0808)} & {\scriptsize (0.0790--0.0804)} & {\scriptsize (0.0794--0.0802)} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

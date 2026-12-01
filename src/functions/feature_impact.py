@@ -384,3 +384,92 @@ def topk_rank_correlation(Ea, Eb, k):
 
 # =============================================================================
 # =============================================================================
+# =============================================================================
+# 3 - Revised evaluation utilities (used by run_simulation.py and solow.py)
+# =============================================================================
+def neural_iom_elasticities(model_or_state_dict, normalized):
+    """Global elasticity vector of a single-output Neural IOM.
+
+    Returns the (only) row of A = A^(L) ... A^(1) (Property 1), computed from
+    the EFFECTIVE exponents (softmax applied when normalized == 1).
+    """
+    sd = model_or_state_dict.state_dict() if hasattr(model_or_state_dict, "state_dict") \
+        else model_or_state_dict
+    layers = model_alphas(sd, normalized=bool(normalized))
+    A = layers[0]
+    for M in layers[1:]:
+        A = M @ A
+    return A.sum(axis=0)          # output dim is 1 -> sum == the single row
+
+
+def fnn_elasticity_at_point(model, x_point, log_inputs=False, log_output=False):
+    """Signed elasticity of a trained network at x_point (autograd).
+
+    levels in / levels out : e_j = df/dx_j * x_j / f(x)
+    logs in  / logs out    : e_j = df/d(ln x_j)            (already an elasticity)
+    """
+    device = next(model.parameters()).device
+    x = torch.tensor(np.asarray(x_point, dtype=np.float32)[None, :], device=device,
+                     requires_grad=True)
+    model.eval()
+    out = model(x).sum()
+    grad, = torch.autograd.grad(out, x)
+    g = grad.detach().cpu().numpy()[0]
+    if log_inputs and log_output:
+        return g
+    f = out.item()
+    xv = np.asarray(x_point, dtype=float)
+    return g * xv / f
+
+
+def fnn_average_elasticity(model, X, log_inputs=False, log_output=False):
+    """Sample average of the pointwise elasticities (autograd)."""
+    device = next(model.parameters()).device
+    x = torch.tensor(np.asarray(X, dtype=np.float32), device=device, requires_grad=True)
+    model.eval()
+    f = model(x)
+    grad, = torch.autograd.grad(f.sum(), x)
+    g = grad.detach().cpu().numpy()
+    if log_inputs and log_output:
+        return g.mean(axis=0)
+    fv = f.detach().cpu().numpy().reshape(-1, 1)
+    return (g * np.asarray(X) / fv).mean(axis=0)
+
+
+def cosine(a, b):
+    a = np.asarray(a, float); b = np.asarray(b, float)
+    na, nb = np.linalg.norm(a), np.linalg.norm(b)
+    if na == 0 or nb == 0:
+        return np.nan
+    return float(a @ b / (na * nb))
+
+
+def spearman(a, b):
+    a = np.asarray(a, float); b = np.asarray(b, float)
+    if len(a) < 2 or np.all(a == a[0]) or np.all(b == b[0]):
+        return np.nan
+    return float(spearmanr(a, b).correlation)
+
+
+def pairwise_rank_agreement(truth, est):
+    """Share of feature pairs ordered the same way by `est` as by `truth`.
+
+    Replaces the previous top-k metrics: with k = p (as used in the paper)
+    'top-k rank correlation' was identical to Spearman, and 'top-k pairwise
+    agreement' returned 0.0 (instead of NaN) when p = 1.  Pairs tied in the
+    truth (e.g. two irrelevant features) are not informative and are skipped.
+    """
+    truth = np.asarray(truth, float); est = np.asarray(est, float)
+    agree = total = 0
+    for i in range(len(truth)):
+        for j in range(i + 1, len(truth)):
+            dt = truth[i] - truth[j]
+            if dt == 0:
+                continue
+            total += 1
+            agree += np.sign(est[i] - est[j]) == np.sign(dt)
+    return agree / total if total else np.nan
+
+
+def elasticity_mae(truth, est):
+    return float(np.mean(np.abs(np.asarray(truth, float) - np.asarray(est, float))))

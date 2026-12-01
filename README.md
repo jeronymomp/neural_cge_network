@@ -1,88 +1,87 @@
-# Neural Estimation via Computable General Equilibrium (CGE) Inspired Model
+# Neural IOM: Reading Elasticities from the Weights
 
-This project explores an innovative method to estimate the internal weights of a neural network using the conceptual structure of a Computable General Equilibrium (CGE) model. Instead of relying solely on backpropagation, we treat each neuron (or layer) as an economic sector, where inputs are transformed into outputs through chained linear equations. This structure enables direct analytical estimation of parameters before comparing them with traditional neural network training.
+Replication code for the paper *Reading Elasticities from the Weights: A Cobb–Douglas Input–Output Neural Network*
+(`Paper.tex`).
 
-## 🧠 Concept
+A **Neural IOM** is a feedforward network whose nodes are Cobb–Douglas production functions,
 
-The neural network is represented as a series of linear transformations:
+    y_k = exp(b_k + Σ_i α_ki ln x_i),
 
-```
-x (input) → z1 (sector 1) → z2 (sector 2) → y (final output)
-```
+so that each layer is linear in logs and the elasticity of the output with respect to every
+input is the product of the layer matrices, `A = A^(L) ··· A^(1)` (Property 1 in the paper).
+The whole network is therefore a log-linear (constant-elasticity) model; depth organizes the
+elasticity structure along production paths but does not enlarge the function class.
 
-Each sector is modeled as:
-
-```
-z1 = a1 + b1 * x  
-z2 = a2 + b2 * z1  
-y  = a3 + b3 * z2
-```
-
-These equations are optimized by minimizing the mean squared error between predicted and observed outputs, giving us an economic-inspired way to approximate neural weights.
-
-## 📊 Comparison with Backpropagation
-
-After estimating the parameters via this CGE-style model, we compare it with a neural network trained with PyTorch using backpropagation. Both models are trained and evaluated on the same synthetic data.
-
-## 📈 Visual Outputs
-
-The project includes side-by-side visualizations of:
-- Real vs. predicted outputs for both models
-- Residuals (errors)
-- Accuracy metrics (R² and RMSE)
-
-You can expect plots like the following (to be added):
-- ![Prediction Comparison](images/prediction_comparison.png)
-- ![Residual Plot](images/residuals.png)
-
-## 📁 Project Structure
+## Layout
 
 ```
-/cge_neural_estimation
-├── cge_model.py         # CGE-based estimation logic
-├── neural_net.py        # PyTorch or sklearn-based model
-├── metrics.py           # Accuracy measures like R², RMSE
-├── generate_data.py     # Synthetic data generation
-├── plots/               # Output images and comparisons
-└── main.py              # Script to run the full pipeline
+src/functions/
+  log_cobb_douglas_act_function.py        Cobb-Douglas layer (Neural IOM node)
+  log_cobb_doulgas_neural_network_function.py   Neural IOM wrapper (+ LogSpaceMSELoss)
+  neural_network_function.py              FNN wrapper (standardisation embedded in the model)
+  training.py                             shared training loop (early stopping, best-state restore)
+  data_generator.py                       DGPs of Section 4 and the ground truth (elasticities at means)
+  feature_impact.py                       elasticities, attribution summaries and metrics
+src/data_simulation/
+  run_simulation.py                       Monte Carlo study (5 experiments, Section 4; Exp. 5 = CES)
+  summarize.py                            summary CSVs + LaTeX tables (optionally injected into Paper.tex)
+  bootstrap_coverage.py                   bootstrap intervals and coverage study (Exp. 1-2, n = 1,000)
+  loss_equivalence.py                     Neural IOM to convergence vs NLS / PPML (Remark 3)
+  inference_tables.py                     tables of coverage, loss equivalence and PWT
+src/empirical_application/Solow/
+  solow.py                                Solow application (textbook / augmented)
+  solow_converged.py                      Neural IOM trained to convergence on the same splits
+  make_tables.py                          LaTeX tables of Section 5
+src/empirical_application/PWT/
+  labour_share.py                         output elasticity of labour vs labour share (Section 6)
+  labour_share_fnn.py                     FNN (autograd) comparator for Section 6
+src/empirical_application/pwt_data.xlsx   Penn World Table extract
+tests/test_core.py                        unit tests
+results/                                  outputs (per-trial CSVs, summaries, tables)
+Figures/                                  figures used in the paper
+deprecated/                               previous scripts and results (not used by the paper)
 ```
 
-## 🧪 Evaluation Metrics
+## Environment
 
-We evaluate both models using the following:
+All results were produced with the conda environment `rl` (Python 3.14, PyTorch 2.10, Captum 0.9,
+SHAP 0.54). Recreate it with
 
-- **R² (Coefficient of Determination)**: How well the model explains the variance in the data.
-- **RMSE (Root Mean Squared Error)**: Average deviation between predicted and true values.
-
-```python
-def r2_score_manual(y_true, y_pred):
-    ss_res = np.sum((y_true - y_pred) ** 2)
-    ss_tot = np.sum((y_true - np.mean(y_true)) ** 2)
-    return 1 - (ss_res / ss_tot)
-```
-
-## 📦 Requirements
-
-- Python 3.7+
-- NumPy
-- Matplotlib
-- SciPy
-- PyTorch *(or alternatively scikit-learn)*
-
-Install requirements via:
 ```bash
-pip install -r requirements.txt
+conda env create -f environment.yml      # or: pip install -r requirements.txt
 ```
 
-## 🧭 Motivation
+## Reproducing the paper
 
-This project bridges machine learning and economic modeling, proposing a new way to **analytically initialize** or estimate neural parameters. It may reduce the need for expensive training and offer interpretability to neural networks using economic intuition.
+Run everything from the repository root:
 
-## 👨‍💻 Author
+```bash
+python -m pytest -q tests                                              # unit tests (~10 s)
 
-**Jeronymo Marcondes Pinto, PhD*  
-**Martha Regina Meira Bianchi, PhD* 
+# Section 4 — Monte Carlo (50 trials per experiment; ~25 s per trial per core)
+python -m src.data_simulation.run_simulation --experiment all --trials 50 --workers 4
+python -m src.data_simulation.bootstrap_coverage --experiments 1 --trials 30 --B 100   # ~25 min
+python -m src.data_simulation.bootstrap_coverage --experiments 2 --trials 30 --B 100
+python -m src.data_simulation.loss_equivalence --trials 50 --epochs 3000               # ~30 min
+python -m src.data_simulation.summarize --inject                       # tables -> Paper.tex
 
----
+# Section 6 — PWT labour share (~15 min)
+python -m src.empirical_application.PWT.labour_share
+python -m src.empirical_application.PWT.labour_share_fnn      # adds the FNN row (~20 min)
+python -m src.data_simulation.inference_tables --inject                # tables -> Paper.tex
 
-*This project is a conceptual prototype combining CGE theory and neural networks. It aims to inspire interdisciplinary innovation between Economics and AI.*
+# Section 5 — Solow application (20 random splits per specification)
+python -m src.empirical_application.Solow.solow --spec textbook  --seeds 20
+python -m src.empirical_application.Solow.solow --spec augmented --seeds 20
+python -m src.empirical_application.Solow.solow_converged --spec textbook  --seeds 20
+python -m src.empirical_application.Solow.solow_converged --spec augmented --seeds 20
+python -m src.empirical_application.Solow.make_tables --inject         # tables -> Paper.tex
+```
+
+`run_simulation.py` writes one row per trial and resumes from the trials already stored, so
+it can be interrupted and restarted. Each worker uses about 0.4–0.9 GB of RAM; choose
+`--workers` accordingly.
+
+## Authors
+
+Jeronymo Marcondes Pinto, PhD — Martha Regina Meira Bianchi, PhD

@@ -1,0 +1,19 @@
+\begin{table}[H]
+\centering
+\caption{Output Elasticity of Labour vs.\ the Labour Share (PWT, 1990--2019)}
+\label{tab:pwt_labour_share}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Method} & \textbf{$\hat e_H$} & \textbf{s.e.} \\
+\midrule
+OLS on logs, FE & 0.459 & 0.065 \\
+PPML, FE & 0.464 & 0.063 \\
+Neural IOM, FE & 0.451 & 0.094 \\
+FNN autograd, FE & 0.469 & 0.126 \\
+\midrule
+Labour share, sample mean & 0.518 & -- \\
+Labour share, output-weighted mean & 0.554 & -- \\
+\bottomrule
+\end{tabular}
+\par\smallskip\noindent{\scriptsize Notes: $Y/H = e^{c_i + d_t} f(K/H)$ with constant returns imposed, $H$ = employment $\times$ human capital index; 3540 country-years, 118 countries. $\hat e_H = 1 - \partial\ln f/\partial\ln(K/H)$. Standard errors clustered by country (OLS, PPML) or from a 50-replication country-cluster bootstrap (Neural IOM, FNN). For the FNN, $\partial\ln f/\partial\ln(K/H)$ varies across observations and is averaged over the sample (autograd). The labour share is not used in estimation.}
+\end{table}

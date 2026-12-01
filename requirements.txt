@@ -1,0 +1,13 @@
+# Python 3.14 (conda env "rl"; see environment.yml for the full pinned export)
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.10.0
+captum==0.9.0
+shap==0.54.1
+numpy==2.3.5
+pandas==2.3.3
+scikit-learn==1.7.2
+scipy==1.16.3
+statsmodels==0.14.6
+matplotlib==3.10.7
+openpyxl==3.1.5
+pytest==9.2.0
